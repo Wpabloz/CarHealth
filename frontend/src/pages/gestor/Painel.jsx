@@ -44,13 +44,13 @@ export default function Painel() {
         <Indicador rotulo="Veículos cadastrados" valor={veiculos.length} icone={Truck}
           nota={<><i className="ponto ponto--info" />{vencidas.length ? `${plural(new Set(vencidas.map((p) => p.placa)).size, "veículo")} com manutenção atrasada` : "Todos operando normalmente"}</>} />
         <Indicador rotulo="Manutenções próximas" valor={proximas.length} icone={Clock} tom="atencao"
-          nota={`Vencendo nos próximos ${tolerancia.dias} dias`} notaTom="laranja" />
+          nota={`Vencendo nos próximos ${tolerancia.dias} dias`} notaTom="amarelo" />
         <Indicador rotulo="Atrasadas" valor={vencidas.length} icone={TriangleAlert} tom="perigo"
           notaTom={vencidas.length ? "perigo" : undefined}
           selo={vencidas.length > 0 && <Selo tom="perigo" solido ponto={false}>Atenção</Selo>}
           nota={vencidas.length ? "Requer atenção imediata" : "Nenhuma em atraso"} />
-        <Indicador rotulo="Realizadas este mês" valor={painel.realizadas_no_mes} icone={CircleCheck}
-          nota={<><i className="ponto ponto--marinho" />Revisões em dia</>} />
+        <Indicador rotulo="Realizadas este mês" valor={painel.realizadas_no_mes} icone={CircleCheck} tom="ok"
+          nota={<><i className="ponto ponto--verde" />Revisões em dia</>} />
       </div>
 
       <section className="cartao lembretes">
@@ -71,7 +71,7 @@ export default function Painel() {
             {pendencias.slice(0, MAX_LEMBRETES).map((p) => {
               const atrasada = p.situacao === "VENCIDA";
               return (
-                <li key={`${p.placa}-${p.id_plano}`} className={`lembrete ${atrasada ? "lembrete--perigo" : ""}`}>
+                <li key={`${p.placa}-${p.id_plano}`} className={`lembrete lembrete--${atrasada ? "perigo" : "atencao"}`}>
                   <IconeQuadrado icone={atrasada ? CircleAlert : AlarmClock} tom={atrasada ? "perigo" : "atencao"} />
                   <div className="lembrete__textos">
                     <p className="lembrete__veiculo">
@@ -149,7 +149,7 @@ function CartaoVeiculo({ veiculo: v, tolerancia }) {
             </span>
             <div className="frota-cartao__linha frota-cartao__linha--topo">
               <strong className={atrasado ? "texto--perigo" : "texto--marinho"}>{proxima.descricao}</strong>
-              <span className={atrasado ? "texto--perigo" : proxima.situacao === "SEM_BASE" ? "texto--suave" : "texto--laranja"}>
+              <span className={atrasado ? "texto--perigo" : proxima.situacao === "SEM_BASE" ? "texto--suave" : "texto--amarelo"}>
                 {proxima.data_prevista
                   ? `${atrasado ? "Era em" : "Prevista"} ${diaMesNumero(proxima.data_prevista)}`
                   : proxima.km_previsto ? km(proxima.km_previsto) : "Sem histórico"}
@@ -172,8 +172,8 @@ function Legenda() {
     <section className="cartao legenda">
       <span className="legenda__texto"><Info size={17} aria-hidden="true" /> Entenda as cores de situação do sistema:</span>
       <div className="legenda__selos">
-        <Selo tom="realizada">Realizada (Em dia)</Selo>
-        <Selo tom="info">Pendente</Selo>
+        <Selo tom="ok">Realizada (Em dia)</Selo>
+        <Selo tom="atencao">Pendente</Selo>
         <Selo tom="atencao">Próxima (Atenção ao prazo)</Selo>
         <Selo tom="perigo">Atrasada (Prioridade máxima)</Selo>
       </div>

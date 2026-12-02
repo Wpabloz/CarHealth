@@ -83,20 +83,20 @@ export default function Manutencoes() {
         <Indicador faixa tom="perigo" rotulo="Atrasadas críticas" valor={contar("ATRASADAS")} icone={TriangleAlert}
           notaTom="perigo" nota="Requer atenção imediata" />
         <Indicador faixa tom="atencao" rotulo={`Próximas (${painel?.tolerancia.dias ?? 30} dias)`} valor={contar("PROXIMAS")}
-          icone={Clock} notaTom="laranja" nota="Dentro do prazo de aviso" />
-        <Indicador faixa tom="marinho" rotulo="Pendentes futuras" valor={contar("PENDENTES")} icone={CalendarClock}
-          nota="Ordens abertas" />
-        <Indicador faixa tom="marinho" rotulo="Concluídas" valor={realizadasMes} icone={CircleCheck} nota="Histórico do mês" />
+          icone={Clock} notaTom="amarelo" nota="Dentro do prazo de aviso" />
+        <Indicador faixa tom="atencao" rotulo="Pendentes futuras" valor={contar("PENDENTES")} icone={CalendarClock}
+          notaTom="amarelo" nota="Ordens abertas" />
+        <Indicador faixa tom="ok" rotulo="Concluídas" valor={realizadasMes} icone={CircleCheck} notaTom="verde" nota="Histórico do mês" />
       </div>
 
       <section className="cartao cartao--sem-espaco">
         <div className="tabela-filtros">
           <Segmentado rotulo="Filtrar manutenções" valor={aba} aoMudar={mudarAba} opcoes={[
             { id: "TODOS", rotulo: "Todos", total: doVeiculo.length, tom: "marinho" },
-            { id: "PENDENTES", rotulo: "Pendentes", total: contar("PENDENTES"), tom: "info" },
+            { id: "PENDENTES", rotulo: "Pendentes", total: contar("PENDENTES"), tom: "atencao" },
             { id: "PROXIMAS", rotulo: "Próximas", total: contar("PROXIMAS"), tom: "atencao" },
             { id: "ATRASADAS", rotulo: "Atrasadas", total: contar("ATRASADAS"), tom: "perigo" },
-            { id: "REALIZADAS", rotulo: "Realizadas", total: contar("REALIZADAS"), tom: "info" },
+            { id: "REALIZADAS", rotulo: "Realizadas", total: contar("REALIZADAS"), tom: "ok" },
           ]} />
           <div className="campo__caixa campo__caixa--icone campo__caixa--select campo__caixa--branca">
             <Truck className="campo__icone" size={16} aria-hidden="true" />
@@ -199,7 +199,7 @@ export default function Manutencoes() {
 
 function SituacaoLinha({ linha, tolerancia }) {
   if (linha.pendencia) return <SeloPrazo item={linha.pendencia} tolerancia={tolerancia} curto />;
-  if (linha.tipo === "PENDENTES") return <Selo tom="info">Pendente</Selo>;
-  if (linha.tipo === "REALIZADAS") return <Selo tom="realizada">Realizada</Selo>;
+  if (linha.tipo === "PENDENTES") return <Selo tom="atencao">Pendente</Selo>;
+  if (linha.tipo === "REALIZADAS") return <Selo tom="ok">Realizada</Selo>;
   return <Selo tom="neutro">{linha.ordem.status === "CANCELADA" ? "Cancelada" : prazo(linha).curto}</Selo>;
 }

@@ -28,8 +28,8 @@ export default function Lembretes() {
           </Vazio>
         </section>
       ) : (
-        <section className="cartao alerta-geral">
-          <IconeQuadrado icone={TriangleAlert} tom="perigo" />
+        <section className={`cartao alerta-geral${vencidas ? " alerta-geral--perigo" : ""}`}>
+          <IconeQuadrado icone={TriangleAlert} tom={vencidas ? "perigo" : "atencao"} />
           <div>
             <strong className="alerta-geral__titulo">
               {plural(pendencias.length, "manutenção requer", "manutenções requerem")} sua atenção
@@ -57,7 +57,7 @@ export default function Lembretes() {
                 )}
                 <span className="chip-placa">Placa: {placaFormatada(p.placa)}</span>
                 {p.data_prevista && (
-                  <span className="lembrete-cartao__data texto--laranja">
+                  <span className={`lembrete-cartao__data ${atrasada ? "texto--perigo" : "texto--amarelo"}`}>
                     <Calendar size={14} aria-hidden="true" /> Data limite prevista: {dataLonga(p.data_prevista)}
                   </span>
                 )}

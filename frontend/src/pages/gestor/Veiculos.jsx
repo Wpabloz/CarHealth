@@ -8,7 +8,7 @@ import {
   Aviso, AvisoDaNavegacao, Botao, BotaoLink, Cabecalho, Conteudo, IconeQuadrado, Indicador, SeloCadastro, SeloManutencao, SeloPrazo, Vazio,
 } from "../../components/ui";
 import { useResumo } from "../../layouts/resumo";
-import { km, marcaModelo, nomeVeiculo, plural, porGravidade } from "../../lib/formato";
+import { km, marcaModelo, nomeVeiculo, plural, porGravidade, TOM_MANUTENCAO } from "../../lib/formato";
 import { useCarregar } from "../../lib/useCarregar";
 import QrCodeModal from "./QrCodeModal";
 import VeiculoModal from "./VeiculoModal";
@@ -63,7 +63,7 @@ export default function Veiculos() {
         <Indicador rotulo="Total na frota" valor={painel?.veiculos.length ?? "—"} icone={Truck}
           nota={<><i className="ponto ponto--info" />Veículos ativos</>} />
         <Indicador rotulo="Manutenções próximas" valor={plural(proximas, "Alerta")} icone={Clock} tom="atencao"
-          notaTom="laranja" nota="Dentro do prazo de aviso" />
+          notaTom="amarelo" nota="Dentro do prazo de aviso" />
         <Indicador rotulo="Atenção crítica" valor={plural(vencidas, "Atrasada")} icone={TriangleAlert} tom="perigo"
           notaTom={vencidas ? "perigo" : undefined} nota={vencidas ? "Requer atenção imediata" : "Nenhuma em atraso"} />
       </div>
@@ -98,7 +98,7 @@ export default function Veiculos() {
                 const proxima = s && [...s.planos].sort(porGravidade)[0];
                 return (
                   <li key={v.placa} className="lista-veiculos__item">
-                    <IconeQuadrado icone={Truck} tom={s?.situacao === "VENCIDA" ? "perigo" : "info"} />
+                    <IconeQuadrado icone={Truck} tom={TOM_MANUTENCAO[s?.situacao] || "info"} />
                     <div className="lista-veiculos__nome">
                       <strong>{nomeVeiculo(v)}</strong>
                       <span>{marcaModelo(v)} · {v.ano}</span>

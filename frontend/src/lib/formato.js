@@ -96,14 +96,14 @@ export function prazo(item, tolerancia = { km: 1000, dias: 30 }) {
 }
 
 /** Tom de cor de cada situação. O texto sempre acompanha a cor (RNF03). */
-export const TOM_MANUTENCAO = { VENCIDA: "perigo", PROXIMA: "atencao", EM_DIA: "realizada", SEM_BASE: "neutro", SEM_PLANO: "neutro" };
+export const TOM_MANUTENCAO = { VENCIDA: "perigo", PROXIMA: "atencao", EM_DIA: "ok", SEM_BASE: "neutro", SEM_PLANO: "neutro" };
 export const ROTULO_MANUTENCAO = {
   VENCIDA: "Atrasada", PROXIMA: "Próxima", EM_DIA: "Em dia", SEM_BASE: "Sem histórico", SEM_PLANO: "Sem plano",
 };
 export const STATUS_ORDEM = {
-  ABERTA: { rotulo: "Pendente", tom: "info" },
-  APROVADA: { rotulo: "Aprovada", tom: "info" },
-  CONCLUIDA: { rotulo: "Realizada", tom: "realizada" },
+  ABERTA: { rotulo: "Pendente", tom: "atencao" },
+  APROVADA: { rotulo: "Aprovada", tom: "atencao" },
+  CONCLUIDA: { rotulo: "Realizada", tom: "ok" },
   CANCELADA: { rotulo: "Cancelada", tom: "neutro" },
 };
 export const SITUACAO_CADASTRO = {
