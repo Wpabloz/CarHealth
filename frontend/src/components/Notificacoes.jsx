@@ -19,7 +19,7 @@ function lerLidas() {
 function urgencia(p) {
   if (p.situacao === "VENCIDA") return { rotulo: "Atrasada", tom: "perigo", solido: true };
   const perto = (p.dias_restantes ?? Infinity) <= 7 || (p.km_restante ?? Infinity) <= 300;
-  return perto ? { rotulo: "Urgente", tom: "atencao" } : { rotulo: "Atenção", tom: "info" };
+  return perto ? { rotulo: "Urgente", tom: "atencao", solido: true } : { rotulo: "Atenção", tom: "atencao" };
 }
 
 /** Sino da barra superior com o painel "Notificações de Manutenção" do protótipo. */
@@ -80,7 +80,7 @@ export default function Notificacoes({ pendencias, tolerancia }) {
                       <span className="notificacoes__textos">
                         <strong>{nomeVeiculo(p)}</strong>
                         <span>{p.descricao}</span>
-                        <span className={`notificacoes__prazo texto--${p.situacao === "VENCIDA" ? "perigo" : "laranja"}`}>
+                        <span className={`notificacoes__prazo texto--${p.situacao === "VENCIDA" ? "perigo" : "amarelo"}`}>
                           • {prazo(p, tolerancia).selo}
                         </span>
                       </span>

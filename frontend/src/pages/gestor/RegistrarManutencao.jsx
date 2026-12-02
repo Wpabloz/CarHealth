@@ -15,7 +15,7 @@ import { useCarregar } from "../../lib/useCarregar";
 import { useFormulario } from "../../lib/useFormulario";
 
 const CORRETIVA = "CORRETIVA";
-const PONTO = { VENCIDA: "perigo", PROXIMA: "laranja", EM_DIA: "verde", SEM_BASE: "neutro", SEM_PLANO: "neutro" };
+const PONTO = { VENCIDA: "perigo", PROXIMA: "amarelo", EM_DIA: "verde", SEM_BASE: "neutro", SEM_PLANO: "neutro" };
 
 /**
  * "Registrar Manutenção" do protótipo. Serviço já realizado: abre e conclui a ordem de uma vez

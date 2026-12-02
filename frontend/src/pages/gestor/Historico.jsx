@@ -195,7 +195,7 @@ export default function Historico() {
                                 <span className="linha-tempo__data"><Calendar size={13} aria-hidden="true" /> {data(o.data_conclusao)}</span>
                                 <strong className="linha-tempo__km">{km(o.quilometragem)}</strong>
                               </div>
-                              <Selo tom="realizada">Realizada</Selo>
+                              <Selo tom="ok">Realizada</Selo>
                               <p className="linha-tempo__texto">
                                 {[o.oficina && `Executado em ${o.oficina}`, o.valor && `valor de ${dinheiro(o.valor)}`].filter(Boolean).join(", ") || "Sem oficina informada"}.
                               </p>
@@ -279,7 +279,7 @@ function ProximasManutencoes({ situacao, abertas, placa, tolerancia }) {
   return (
     <section className="cartao">
       <header className="cartao__topo cartao__topo--compacto">
-        <h2 className="cartao__titulo cartao__titulo--p"><AlarmClock size={17} className="texto--laranja" aria-hidden="true" /> Próximas Manutenções</h2>
+        <h2 className="cartao__titulo cartao__titulo--p"><AlarmClock size={17} className="texto--amarelo" aria-hidden="true" /> Próximas Manutenções</h2>
         {pendentes > 0 && <span className="chip-suave">{plural(pendentes, "pendente")}</span>}
       </header>
       {planos.length === 0 && abertas.length === 0 ? (
@@ -288,7 +288,7 @@ function ProximasManutencoes({ situacao, abertas, placa, tolerancia }) {
         <ul className="proximas">
           {abertas.map((o) => (
             <li key={`o-${o.numero}`} className="proximas__item">
-              <div className="proximas__cabeca"><strong>{o.descricao}</strong><Selo tom="info">Pendente</Selo></div>
+              <div className="proximas__cabeca"><strong>{o.descricao}</strong><Selo tom="atencao">Pendente</Selo></div>
               <span className="texto--suave texto--p">Ordem nº {o.numero} aberta em {data(o.data_abertura)}</span>
               <BotaoLink variante="contorno" tamanho="p" icone={CircleCheck} to={`/ordens/${o.numero}`}>Concluir</BotaoLink>
             </li>
